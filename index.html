@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LEVEL UP LIFE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LEVEL UP LIFE</title>
+<style>
+:root{--bg:#0d0f1c;--panel:#171a2c;--panel2:#20243a;--line:#303650;--text:#f4f5ff;--muted:#9ca4c2;--purple:#9b7bff;--blue:#58b7ff;--green:#54dfa1;--gold:#ffd166;--red:#ff7185}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#202044 0,#0d0f1c 52%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit} button{cursor:pointer}
+.app{max-width:620px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom));}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:15px}.brand span{color:var(--purple)}
+.pill{border:1px solid var(--line);background:#171a2c;border-radius:99px;padding:8px 11px;color:var(--gold);font-weight:700;font-size:12px}
+h1{font-size:27px;margin:10px 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}
+.sub{color:var(--muted);line-height:1.45;margin:0 0 18px}
+.card{background:linear-gradient(145deg,rgba(30,34,57,.97),rgba(20,23,39,.97));border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0003}
+.hero{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;min-height:160px}
+.avatar{width:112px;height:112px;border-radius:28px;background:linear-gradient(145deg,#54418f,#1e5275);display:grid;place-items:center;font-size:62px;box-shadow:inset 0 0 30px #fff2}
+.level{font-size:12px;color:var(--purple);font-weight:800;letter-spacing:1px}
+.xpbar,.bar{height:9px;background:#303650;border-radius:20px;overflow:hidden;margin:9px 0}.xpbar i,.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:20px;width:0}
+.meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#111426;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:20px;margin-top:5px}.stat small{color:var(--muted)}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111321f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.tabs button{background:none;border:0;color:var(--muted);padding:7px 13px;border-radius:12px;font-size:11px;min-width:65px}.tabs button strong{display:block;font-size:20px;margin-bottom:3px}.tabs button.active{color:var(--text);background:#292541}
+.quest{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12}.quest:last-child{border:0}.check{width:25px;height:25px;accent-color:var(--green);flex:none}.questmain{flex:1}.questmain b{display:block;font-size:14px}.questmain small{color:var(--muted)}.reward{color:var(--gold);font-size:12px;white-space:nowrap;font-weight:800}
+.btn{background:linear-gradient(100deg,#8868f4,#4b8ff2);border:0;border-radius:13px;color:white;padding:13px 16px;font-weight:800;width:100%;margin-top:8px}.btn.secondary{background:#292d45;border:1px solid var(--line)}.btn.danger{background:#512638}
+.field{margin:13px 0}.field label{display:block;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;background:#101426;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.choice{display:flex;flex-wrap:wrap;gap:8px}.choice label{background:#111426;border:1px solid var(--line);padding:10px 12px;border-radius:12px;color:var(--muted);font-size:13px}.choice input{accent-color:var(--purple)}
+.hidden{display:none!important}.section{margin-top:18px}.tag{font-size:11px;color:var(--blue);background:#17324b;padding:5px 8px;border-radius:99px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}.empty{text-align:center;color:var(--muted);padding:22px}
+.achievement{display:flex;align-items:center;gap:12px;padding:10px 0}.medal{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:#282542;border-radius:14px}
+.topline{display:flex;justify-content:space-between;align-items:center}.gold{color:var(--gold)}.green{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">LEVEL <span>UP</span> LIFE</div><div class="pill" id="coinTop">🪙 0</div></header>
+<main id="onboarding" class="hidden">
+  <div class="level">ПЕРВОЕ ЗАДАНИЕ · НАСТРОЙКА ПЕРСОНАЖА</div>
+  <h1>Начни прокачивать свою жизнь</h1>
+  <p class="sub">Ответь на несколько вопросов. На основе ответов игра предложит стартовые квесты. План можно менять в любой момент.</p>
+  <div class="card">
+    <div class="field"><label>Как тебя называть в игре?</label><input id="playerName" maxlength="18" placeholder="Имя персонажа"></div>
+    <div class="field"><label>Что хочешь улучшить в первую очередь?</label><div class="choice" id="goals">
+      <label><input type="checkbox" value="body" checked> 💪 Форма и здоровье</label>
+      <label><input type="checkbox" value="mind" checked> 🧠 Учёба и знания</label>
+      <label><input type="checkbox" value="discipline" checked> ⚔️ Дисциплина</label>
+      <label><input type="checkbox" value="money"> 💰 Финансы</label>
+      <label><input type="checkbox" value="calm"> 🌿 Спокойствие</label>
+    </div></div>
+    <div class="field"><label>Во сколько обычно просыпаешься?</label><select id="wake"><option>06:00</option><option>06:30</option><option selected>07:00</option><option>07:30</option><option>08:00</option><option>09:00</option><option>10:00</option></select></div>
+    <div class="field"><label>Во сколько обычно ложишься?</label><select id="sleep"><option>21:30</option><option>22:00</option><option>22:30</option><option selected>23:00</option><option>23:30</option><option>00:00</option></select></div>
+    <div class="field"><label>Сколько времени в день реально можешь уделять развитию?</label><select id="time"><option value="15">15–30 минут</option><option value="30" selected>30–60 минут</option><option value="60">1–2 часа</option><option value="120">Больше 2 часов</option></select></div>
+    <div class="field"><label>Твой текущий уровень активности</label><select id="activity"><option value="low">Пока мало двигаюсь</option><option value="medium" selected>Иногда тренируюсь / гуляю</option><option value="high">Регулярно тренируюсь</option></select></div>
+    <button class="btn" onclick="finishSetup()">⚔️ Создать моего персонажа</button>
+  </div>
+  <p class="notice">Это не медицинская диагностика и не оценка личности. Начинай с посильных задач; отдых тоже часть прогресса.</p>
+</main>
+<main id="dashboard" class="hidden">
+  <div class="topline"><div><div class="level" id="levelText">УРОВЕНЬ 1 · НОВИЧОК</div><h1 id="hello">Твой путь начинается</h1><p class="sub" style="margin:0">Каждый маленький шаг — опыт.</p></div><div class="avatar" id="avatar">🧙</div></div>
+  <div class="card">
+    <div class="topline"><b>Опыт персонажа</b><span class="gold" id="xpText">0 / 100 XP</span></div><div class="xpbar"><i id="xpBar"></i></div>
+    <div class="meta"><span id="rankText">Новичок</span><span id="levelCount">Уровень 1</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat">💪 <small>Тело</small><b id="bodyStat">1</b></div>
+    <div class="stat">🧠 <small>Разум</small><b id="mindStat">1</b></div>
+    <div class="stat">⚔️ <small>Дисциплина</small><b id="disciplineStat">1</b></div>
+    <div class="stat">💰 <small>Финансы</small><b id="moneyStat">1</b></div>
+  </div>
+  <div class="section card">
+    <div class="topline"><h2>⚔️ Квесты на сегодня</h2><span class="tag" id="dateLabel"></span></div>
+    <div id="questList"></div>
+    <div class="meta"><span id="doneCount">0 выполнено</span><span id="dailyPct">0%</span></div><div class="bar"><i id="dailyBar"></i></div>
+  </div>
+  <div class="card">
+    <h2>🎁 Награды</h2><p class="sub">Трать золото на небольшие приятные перерывы. Реальные покупки — только в рамках своего бюджета.</p>
+    <div class="topline"><span>☕ 30 минут отдыха</span><b class="gold">20 🪙</b></div><button class="btn secondary" onclick="buyReward(20,'30 минут отдыха')">Получить награду</button>
+    <div class="topline" style="margin-top:12px"><span>🎮 Игровой вечер</span><b class="gold">50 🪙</b></div><button class="btn secondary" onclick="buyReward(50,'Игровой вечер')">Получить награду</button>
+  </div>
+</main>
+<main id="questsPage" class="hidden">
+  <h1>Мои квесты</h1><p class="sub">Отмечай выполнение. За каждый квест начисляется опыт и золото.</p>
+  <div class="card"><div id="allQuests"></div><button class="btn secondary" onclick="addQuest()">＋ Добавить свой квест</button></div>
+</main>
+<main id="profilePage" class="hidden">
+  <h1>Персонаж</h1><p class="sub">Твой прогресс сохраняется на этом устройстве.</p>
+  <div class="card hero"><div><div class="level" id="profileLevel">УРОВЕНЬ 1</div><h2 id="profileName">Герой</h2><p class="sub" id="profileRank">Новичок</p><div class="pill" id="profileCoins">🪙 0 золота</div></div><div class="avatar" id="profileAvatar">🧙</div></div>
+  <div class="card"><h2>🏆 Достижения</h2><div id="achievements"></div></div>
+  <div class="card"><h2>⚙️ Настройки</h2><button class="btn secondary" onclick="editSchedule()">Изменить время сна и подъёма</button><button class="btn secondary" onclick="resetProgress()">Сбросить прогресс</button></div>
+  <p class="notice">Подсказка: в Safari нажми «Поделиться» → «На экран Домой», чтобы открыть LEVEL UP LIFE как приложение.</p>
+</main>
+</main>
+</div>
+<nav class="tabs hidden" id="tabs">
+<button class="active" data-page="dashboard"><strong>🏠</strong>Главная</button>
+<button data-page="questsPage"><strong>📜</strong>Квесты</button>
+<button data-page="profilePage"><strong>🧙</strong>Персонаж</button>
+</nav>
+<script>
+const KEY='levelUpLife_v1';
+let state=null;
+const templates={
+ body:[['Выпить стакан воды','Начни день с воды',10,'body'],['Прогулка или лёгкая активность 20 минут','Двигайся в комфортном темпе',20,'body'],['Сделать короткую разминку','5–10 минут без перегруза',10,'body']],
+ mind:[['Учиться или изучать навык 25 минут','Один фокус без отвлечений',20,'mind'],['Прочитать 10 страниц','Книга или полезный материал',15,'mind']],
+ discipline:[['Заправить кровать и привести место в порядок','Маленький порядок вокруг',10,'discipline'],['Записать 3 главные задачи дня','Выбери самое важное',10,'discipline'],['Подготовиться ко сну вовремя','Убери телефон перед сном',15,'discipline']],
+ money:[['25 минут на навык или идею заработка','Учись создавать ценность',20,'money'],['Записать сегодняшние расходы','Контролируй бюджет',10,'money']],
+ calm:[['5 минут спокойного дыхания','Пауза без экрана',10,'discipline'],['Записать одну хорошую вещь за день','Заметь свой прогресс',10,'mind']]
+};
+function today(){return new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}
+function dayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function load(){try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null}}
+function finishSetup(){
+ const goals=[...document.querySelectorAll('#goals input:checked')].map(x=>x.value);
+ if(!goals.length){alert('Выбери хотя бы одно направление.');return;}
+ let quests=[];goals.forEach(g=>(templates[g]||[]).forEach(t=>quests.push({id:crypto.randomUUID(),title:t[0],desc:t[1],xp:t[2],stat:t[3],done:false})));
+ const name=document.getElementById('playerName').value.trim()||'Герой';
+ state={name,goals,wake:document.getElementById('wake').value,sleep:document.getElementById('sleep').value,level:1,xp:0,coins:0,stats:{body:1,mind:1,discipline:1,money:1},quests,day:dayKey(),completed:0,created:Date.now()};
+ save();showApp();
+}
+function showApp(){
+ document.getElementById('onboarding').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');document.getElementById('tabs').classList.remove('hidden');
+ refreshDay();render();showPage('dashboard');
+}
+function refreshDay(){if(state.day!==dayKey()){state.day=dayKey();state.quests.forEach(q=>q.done=false);save();}}
+function render(){
+ const level=state.level;const xpNeed=level*100;
+ document.getElementById('hello').textContent='Привет, '+state.name+'!';
+ document.getElementById('levelText').textContent='УРОВЕНЬ '+level+' · '+rank(level).toUpperCase();
+ document.getElementById('xpText').textContent=state.xp+' / '+xpNeed+' XP';
+ document.getElementById('xpBar').style.width=Math.min(100,state.xp/xpNeed*100)+'%';
+ document.getElementById('rankText').textContent=rank(level);document.getElementById('levelCount').textContent='Уровень '+level;
+ document.getElementById('coinTop').textContent='🪙 '+state.coins;
+ for(const k of ['body','mind','discipline','money'])document.getElementById(k+'Stat').textContent=state.stats[k];
+ document.getElementById('dateLabel').textContent=today();
+ const done=state.quests.filter(q=>q.done).length,pct=state.quests.length?Math.round(done/state.quests.length*100):0;
+ document.getElementById('doneCount').textContent=done+' из '+state.quests.length+' выполнено';document.getElementById('dailyPct').textContent=pct+'%';document.getElementById('dailyBar').style.width=pct+'%';
+ document.getElementById('questList').innerHTML=questHTML(state.quests.slice(0,5));
+ document.getElementById('allQuests').innerHTML=questHTML(state.quests);
+ document.getElementById('profileLevel').textContent='УРОВЕНЬ '+level;document.getElementById('profileName').textContent=state.name;document.getElementById('profileRank').textContent=rank(level);document.getElementById('profileCoins').textContent='🪙 '+state.coins+' золота';
+ document.getElementById('profileAvatar').textContent=avatar(level);document.getElementById('avatar').textContent=avatar(level);
+ document.getElementById('achievements').innerHTML=[['🌱','Первый шаг','Выполни первый квест',state.completed>=1],['🔥','Серия действий','Выполни 5 квестов',state.completed>=5],['🏅','Ученик','Достигни 3 уровня',level>=3],['👑','Герой','Достигни 5 уровня',level>=5]].map(a=>`<div class="achievement"><div class="medal">${a[0]}</div><div><b>${a[1]}</b><div class="notice">${a[2]} · ${a[3]?'Открыто':'Заблокировано'}</div></div></div>`).join('');
+}
+function questHTML(list){return list.length?list.map(q=>`<div class="quest"><input class="check" type="checkbox" ${q.done?'checked':''} onchange="toggleQuest('${q.id}',this.checked)"><div class="questmain"><b style="${q.done?'text-decoration:line-through;opacity:.55':''}">${escapeHTML(q.title)}</b><small>${escapeHTML(q.desc||'Личный квест')}</small></div><span class="reward">+${q.xp} XP</span></div>`).join(''):'<div class="empty">Пока нет квестов. Добавь первый!</div>'}
+function toggleQuest(id,checked){
+ const q=state.quests.find(x=>x.id===id);if(!q||q.done===checked)return;
+ q.done=checked;
+ if(checked){state.xp+=q.xp;state.coins+=Math.max(5,Math.round(q.xp/2));state.completed++;state.stats[q.stat]=(state.stats[q.stat]||1)+1;
+   while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;alert('🎉 Новый уровень! Теперь ты '+state.level+' уровня.');}
+ }else{state.xp=Math.max(0,state.xp-q.xp);state.coins=Math.max(0,state.coins-Math.max(5,Math.round(q.xp/2)));state.completed=Math.max(0,state.completed-1);state.stats[q.stat]=Math.max(1,state.stats[q.stat]-1);}
+ save();render();
+}
+function addQuest(){let title=prompt('Название нового квеста:');if(!title||!title.trim())return;state.quests.push({id:crypto.randomUUID(),title:title.trim(),desc:'Твой личный квест',xp:15,stat:'discipline',done:false});save();render();}
+function buyReward(cost,name){if(state.coins<cost){alert('Пока недостаточно золота. Выполни ещё несколько квестов!');return;}if(confirm('Обменять '+cost+' золота на награду «'+name+'»?')){state.coins-=cost;save();render();alert('Награда разблокирована. Хорошего отдыха!');}}
+function rank(l){return l>=10?'Легенда':l>=7?'Ветеран':l>=5?'Мастер':l>=3?'Искатель':'Новичок'}
+function avatar(l){return l>=10?'🦸':l>=7?'🧝':l>=5?'🛡️':l>=3?'🧙‍♂️':'🧙'}
+function showPage(id){['dashboard','questsPage','profilePage'].forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function editSchedule(){let w=prompt('Время подъёма (например, 07:00):',state.wake);if(w===null)return;let s=prompt('Время сна (например, 23:00):',state.sleep);if(s===null)return;state.wake=w;state.sleep=s;save();alert('Режим обновлён: подъём '+w+', сон '+s+'.');}
+function resetProgress(){if(confirm('Удалить персонажа и весь прогресс? Это действие нельзя отменить.')){localStorage.removeItem(KEY);location.reload();}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+state=load();if(state){showApp();}else{document.getElementById('onboarding').classList.remove('hidden');}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

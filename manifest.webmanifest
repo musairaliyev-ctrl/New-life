@@ -1,0 +1,9 @@
+{
+  "name": "LEVEL UP LIFE",
+  "short_name": "LEVEL UP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0f1c",
+  "theme_color": "#10111f",
+  "description": "Твоя жизнь — твоя RPG-игра"
+}
